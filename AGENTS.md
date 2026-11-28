@@ -2,7 +2,7 @@
 
 This file adds project-only rules.
 
-- PHP `>= 8.5`, runtime Composer requires: `jooservices/client` v4, `jooservices/dto` v3, `jooservices/exceptions` v4
+- PHP `>= 8.5`, runtime Composer supports: `jooservices/client` v4, `jooservices/dto` v3 or v4 (`ext-mbstring` for v4), `jooservices/exceptions` v4
 - All PHP tooling via Docker (`php:8.5-cli-bookworm`)
 - CI on GitHub-hosted `ubuntu-latest` runners
 - Lints at **max** with **no ignore**: PHPStan max, full PSR-12 PHPCS, full PHPMD rulesets, Pint `per`

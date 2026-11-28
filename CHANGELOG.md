@@ -4,6 +4,10 @@ All notable changes to this package are documented in this file. Format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- Allow `jooservices/dto` v3 or v4 and add `mbstring` to the PHP tooling image for DTO v4 compatibility (JOOXCR-731).
+
 ## [0.1.0-beta.1] - 2026-10-01
 
 ### Added
