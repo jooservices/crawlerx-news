@@ -77,6 +77,7 @@ final class AbstractNewsCrawlerTest extends TestCase
         $request = $this->request('https://example.org/story/2')->with(
             options: ['prefetched_html' => ['https://example.org/story/2' => $html]],
         );
+        $crawler->prepareRequest($request);
 
         $this->expectException(CrawlParseException::class);
 
@@ -113,6 +114,7 @@ final class AbstractNewsCrawlerTest extends TestCase
         $request = $this->request('https://example.org/empty')->with(
             options: ['prefetched_html' => ['https://example.org/empty' => '']],
         );
+        $crawler->prepareRequest($request);
 
         $this->expectException(CrawlParseException::class);
 
