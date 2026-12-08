@@ -6,7 +6,7 @@ All notable changes to this package are documented in this file. Format follows 
 
 ### Changed
 
-- Allow `jooservices/dto` v3 or v4 and add `mbstring` to the PHP tooling image for DTO v4 compatibility (JOOXCR-731).
+- Support `jooservices/dto` v3.2.0 and v4.0.0 with `jooservices/client` v4.6.0; both versions pass the package lint and test suites (JOOXCR-731).
 
 ## [0.1.0-beta.1] - 2026-10-01
 

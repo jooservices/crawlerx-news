@@ -208,6 +208,42 @@ jobs:
           path: build/coverage/clover-${{ matrix.suite }}.xml
           if-no-files-found: error
 
+  dto-compatibility:
+    name: DTO compatibility (${{ matrix.dto }})
+    needs: [validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        dto: ['3.2.0', '4.0.0']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Build PHP image
+        run: tools/ci/docker-compose build php
+
+      - name: Install dependencies
+        run: |
+          tools/ci/docker-compose run --rm php composer update jooservices/client jooservices/dto \
+            --with="jooservices/client:4.6.0" \
+            --with="jooservices/dto:${{ matrix.dto }}" \
+            --minimal-changes --no-interaction --no-plugins --no-scripts --prefer-dist
+
+      - name: Show resolved package versions
+        run: |
+          tools/ci/docker-compose run --rm php composer show jooservices/client
+          tools/ci/docker-compose run --rm php composer show jooservices/dto
+
+      - name: Run full lint suite
+        run: tools/ci/docker-compose run --rm php composer lint
+
+      - name: Run full test suite
+        run: tools/ci/docker-compose run --rm php composer test
+
   coverage:
     name: Coverage upload
     needs: [test, security]
