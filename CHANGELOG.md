@@ -4,6 +4,10 @@ All notable changes to this package are documented in this file. Format follows 
 
 ## [Unreleased]
 
+### Security
+
+- Update the development lockfile to clear 8 Composer security advisories in `laravel/pint`, `masterminds/html5`, `symfony/dom-crawler`. Package constraints are unchanged.
+
 ### Changed
 
 - Support `jooservices/dto` v3.2.0 and v4.0.0 with `jooservices/client` v4.6.0; both versions pass the package lint and test suites (JOOXCR-731).

@@ -6,6 +6,6 @@
         "playwright:install": "npx playwright install chromium"
     },
     "dependencies": {
-        "playwright": "1.62.1"
+        "playwright": "^1.65.1"
     }
 }
