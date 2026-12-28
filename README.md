@@ -39,7 +39,7 @@ echo $article->contentHtml;     // Full article body (HTML)
 - JSON API resolution for sites whose articles are AJAX-only (VietNamNet / ICTNews)
 - Browser-fetch fallback chain (`http → flaresolverr → playwright`) for
   Cloudflare-protected sites (AP News), with Docker sidecars
-- Typed immutable results built on `jooservices/dto` v3
+- Typed immutable results built on `jooservices/dto` v3.2.0 or v4.0.0
 - Manifest-driven capability declaration validated against adapter
   implementations
 - Structured non-throwing errors
@@ -48,7 +48,7 @@ echo $article->contentHtml;     // Full article body (HTML)
 ## Requirements
 
 - PHP `^8.5`
-- PHP extensions: `dom`, `libxml`
+- PHP extensions: `dom`, `libxml`; DTO v4 also requires `mbstring`
 - Composer
 - Docker with Docker Compose for the recommended development workflow
 
@@ -65,7 +65,9 @@ composer require jooservices/crawlerx-news:@dev
 ```
 
 The path installation uses this checkout's actual requirements, including
-`jooservices/client` v4 and `jooservices/dto` v3.
+`jooservices/client` v4.6.0 or later within v4 and `jooservices/dto` v3.2.0 or
+v4.0.0. The DTO contracts, full lint suite, and full test suite are verified
+with both DTO tags and client v4.6.0. DTO v4 requires `ext-mbstring`.
 
 For development inside this repository, build the PHP 8.5 tooling image and
 install its dependencies:
